@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CCSE 2027 Trainer</title>
+<title>Entrenador CCSE 2027</title>
 <meta name="claude:search" content="A study trainer for the Spanish CCSE citizenship exam with all 300 official questions from the Instituto Cervantes 2027 manual. You answer multiple-choice and true/false questions, missed ones come back until you get them right, and a spaced-repetition schedule brings each question back at growing intervals. It tracks mistakes per question, shows progress by exam section and includes a 25-question mock exam. Like Anki flashcards for the nationality test.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;600;800&display=swap" rel="stylesheet">
@@ -34,8 +34,8 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .sync{font-size:13px;color:var(--mute);text-align:right}
 </style>
 <header class="top">
-  <div class="brand"><div class="flag" aria-hidden="true"></div><h1>CCSE <span>2027</span> trainer</h1></div>
-  <div class="sync" id="sync">Saved on this device</div>
+  <div class="brand"><div class="flag" aria-hidden="true"></div><h1>Entrenador <span>CCSE 2027</span></h1></div>
+  <div class="sync" id="sync">Guardado en este dispositivo</div>
 </header>
 
 <style>
@@ -68,40 +68,40 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <main id="home">
   <section class="hero">
     <div class="big">
-      <div class="due"><b id="hDue">0</b><small>due for review</small></div>
-      <div><b id="hNew">0</b><small>new left</small></div>
-      <div><b id="hMast">0</b><small>mastered of 300</small></div>
+      <div class="due"><b id="hDue">0</b><small>para repasar</small></div>
+      <div><b id="hNew">0</b><small>nuevas pendientes</small></div>
+      <div><b id="hMast">0</b><small>dominadas de 300</small></div>
     </div>
     <div>
-      <div class="mute" style="font-size:14px;margin-bottom:8px">Section</div>
+      <div class="mute" style="font-size:14px;margin-bottom:8px">Tarea</div>
       <div class="chips" id="chips"></div>
     </div>
     <div class="btns">
-      <button class="btn main" id="bStudy">Study now<small id="bStudyS"></small></button>
-      <button class="btn" id="bMiss">Drill my mistakes<small id="bMissS"></small></button>
-      <button class="btn" id="bExam">Mock exam<small>25 questions · pass with 15</small></button>
-      <button class="btn" id="bAll">Run through the section<small id="bAllS"></small></button>
+      <button class="btn main" id="bStudy">Estudiar ahora<small id="bStudyS"></small></button>
+      <button class="btn" id="bMiss">Repasar mis errores<small id="bMissS"></small></button>
+      <button class="btn" id="bExam">Simulacro de examen<small>25 preguntas · se aprueba con 15</small></button>
+      <button class="btn" id="bAll">Recorrer la tarea<small id="bAllS"></small></button>
     </div>
     <div class="mute" style="font-size:14px" id="hNext"></div>
   </section>
 
   <section class="sec">
-    <h2>Progress by section</h2>
+    <h2>Progreso por tarea</h2>
     <div id="prog"></div>
-    <div class="legend"><span><i style="background:var(--ok)"></i>Mastered (8+ day interval)</span><span><i style="background:var(--gold)"></i>Learning</span><span><i style="background:var(--line)"></i>Not seen</span></div>
+    <div class="legend"><span><i style="background:var(--ok)"></i>Dominadas (intervalo de 8+ días)</span><span><i style="background:var(--gold)"></i>Aprendiendo</span><span><i style="background:var(--line)"></i>Sin ver</span></div>
   </section>
 
   <section class="sec">
-    <h2>Most missed</h2>
+    <h2>Más falladas</h2>
     <div id="missList"></div>
   </section>
 
   <section class="sec">
-    <h2>Settings</h2>
-    <div class="set"><span>New questions per session</span><span class="chips" id="newPer"></span></div>
-    <div class="set"><label><input type="checkbox" id="shuf"> Shuffle answer order (the real exam doesn't, but it stops you memorising positions)</label></div>
-    <div class="set"><button class="chip danger" id="reset">Reset all progress</button><span id="resetQ" class="hidden">Sure? <button class="chip danger" id="resetY">Yes, erase</button> <button class="chip" id="resetN">Cancel</button></span></div>
-    <p class="mute" style="font-size:13px">Questions and answers from the Instituto Cervantes <i>Manual de preparación de la prueba CCSE 2027</i>.</p>
+    <h2>Ajustes</h2>
+    <div class="set"><span>Preguntas nuevas por sesión</span><span class="chips" id="newPer"></span></div>
+    <div class="set"><label><input type="checkbox" id="shuf"> Mezclar el orden de las respuestas (el examen real no lo hace, pero así no memorizas posiciones)</label></div>
+    <div class="set"><button class="chip danger" id="reset">Borrar todo el progreso</button><span id="resetQ" class="hidden">¿Seguro? <button class="chip danger" id="resetY">Sí, borrar</button> <button class="chip" id="resetN">Cancelar</button></span></div>
+    <p class="mute" style="font-size:13px">Preguntas y respuestas del <i>Manual de preparación de la prueba CCSE 2027</i> del Instituto Cervantes.</p>
   </section>
 </main>
 
@@ -127,9 +127,9 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .hint{font-size:13px;color:var(--mute);margin-top:14px}
 </style>
 <main id="study" class="hidden">
-  <div class="qhead"><button class="quit" id="quit">← Back</button><div class="pbar"><i id="pfill"></i></div><span class="mute" style="font-size:14px;white-space:nowrap" id="pcount"></span></div>
+  <div class="qhead"><button class="quit" id="quit">← Volver</button><div class="pbar"><i id="pfill"></i></div><span class="mute" style="font-size:14px;white-space:nowrap" id="pcount"></span></div>
   <div id="cardBox"></div>
-  <p class="hint">Keys: 1 / 2 / 3 to answer · Enter to continue. Missed questions come back later in the session until you get them right.</p>
+  <p class="hint">Teclas: 1 / 2 / 3 para responder · Intro para continuar. Las preguntas falladas vuelven más tarde en la sesión hasta que las aciertes.</p>
 </main>
 
 <style>
@@ -140,7 +140,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 <main id="done" class="hidden res">
   <h2 id="dTitle"></h2>
   <p class="score" id="dScore"></p>
-  <div class="btns" style="margin-bottom:20px"><button class="btn main" id="dHome">Back to overview</button><button class="btn hidden" id="dRetry">Drill these mistakes now</button></div>
+  <div class="btns" style="margin-bottom:20px"><button class="btn main" id="dHome">Volver al inicio</button><button class="btn hidden" id="dRetry">Repasar estos errores ahora</button></div>
   <div id="dList"></div>
 </main>
 </div>
@@ -178,8 +178,8 @@ async function push(){
   if(!ref) return;
   if(saving){again=true;return}
   saving=true;
-  try{await ref.set(JSON.parse(JSON.stringify(S)));$("sync").textContent="Synced to your account"}
-  catch(e){$("sync").textContent="Saved on this device (sync failed)"}
+  try{await ref.set(JSON.parse(JSON.stringify(S)));$("sync").textContent="Sincronizado con tu cuenta"}
+  catch(e){$("sync").textContent="Guardado en este dispositivo (error de sincronización)"}
   saving=false;
   if(again){again=false;push()}
 }
@@ -191,7 +191,7 @@ async function push(){
     db=d; const r=db.collection("data/users/"+id).doc("ccse2027");
     const snap=await r.get();
     if(snap.exists) merge(snap.data());
-    ref=r; $("sync").textContent="Synced to your account";
+    ref=r; $("sync").textContent="Sincronizado con tu cuenta";
     try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}
     if(!$("home").classList.contains("hidden")) renderHome();
     push();
@@ -212,19 +212,19 @@ function renderHome(){
   const all=counts(Q), f=counts(Q.filter(inF));
   $("hDue").textContent=f.due;$("hNew").textContent=f.nw;$("hMast").textContent=all.mast;
   const np=Math.min(S.cfg.newPer,f.nw);
-  $("bStudyS").textContent=f.due+np?`${f.due} to review · ${np} new`:"All caught up";
+  $("bStudyS").textContent=f.due+np?`${f.due} para repasar · ${np} nuevas`:"Todo al día";
   $("bStudy").disabled=!(f.due+np);
-  $("bMissS").textContent=f.miss?`${f.miss} questions you've missed`:"No mistakes yet";
+  $("bMissS").textContent=f.miss?`${f.miss} ${f.miss===1?"pregunta fallada":"preguntas falladas"}`:"Aún no hay errores";
   $("bMiss").disabled=!f.miss;
-  $("bAllS").textContent=`All ${Q.filter(inF).length} questions, shuffled`;
+  $("bAllS").textContent=`Las ${Q.filter(inF).length} preguntas, en orden aleatorio`;
   const now=Date.now(),tom=new Date();tom.setHours(24,0,0,0);
   const next=Q.filter(inF).filter(q=>{const c=card(q.id);return c&&c.d>now&&c.d<tom.getTime()+DAY}).length;
-  $("hNext").textContent=next?`${next} more become due by the end of tomorrow.`:"";
-  $("chips").innerHTML=[0,1,2,3,4,5].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${filt===t}">${t?"Tarea "+t:"All"}</button>`).join("");
+  $("hNext").textContent=next?`${next} ${next===1?"pregunta más tocará":"preguntas más tocarán"} repasar antes de que acabe mañana.`:"";
+  $("chips").innerHTML=[0,1,2,3,4,5].map(t=>`<button class="chip" data-t="${t}" aria-pressed="${filt===t}">${t?"Tarea "+t:"Todas"}</button>`).join("");
   $("prog").innerHTML=[1,2,3,4,5].map(t=>{const L=Q.filter(q=>q.t===t),c=counts(L),n=L.length;
     return `<div class="row"><span class="nm">Tarea ${t} · ${esc(TAREAS[t])}</span><span class="ct">${c.mast}/${n}</span><div class="bar"><i class="m" style="width:${c.mast/n*100}%"></i><i class="l" style="width:${c.learn/n*100}%"></i></div></div>`}).join("");
   const top=Q.filter(q=>card(q.id)&&card(q.id).l>0).sort((a,b)=>card(b.id).l-card(a.id).l).slice(0,10);
-  $("missList").innerHTML=top.length?top.map(q=>`<div class="miss"><span class="n">${card(q.id).l}×</span><span>${esc(q.q)}</span><span class="a">${esc(q.o[q.a])}</span></div>`).join(""):`<p class="mute">Questions you get wrong will show up here.</p>`;
+  $("missList").innerHTML=top.length?top.map(q=>`<div class="miss"><span class="n">${card(q.id).l}×</span><span>${esc(q.q)}</span><span class="a">${esc(q.o[q.a])}</span></div>`).join(""):`<p class="mute">Aquí aparecerán las preguntas que falles.</p>`;
   $("newPer").innerHTML=[10,20,40,80].map(n=>`<button class="chip" data-n="${n}" aria-pressed="${S.cfg.newPer===n}">${n}</button>`).join("");
   $("shuf").checked=!!S.cfg.shuf;
 }
@@ -253,9 +253,9 @@ function next(){
   if(S.cfg.shuf&&q.t!==2)order=shuffle(order);
   sess.cur={id,order};sess.answered=false;
   const c=card(id),tags=[`<span class="tag">Tarea ${q.t}</span>`,`<span>Nº ${id}</span>`];
-  if(!c)tags.push(`<span class="tag">New</span>`);
-  if(c&&c.l>0&&sess.kind!=="exam")tags.push(`<span class="tag r">Missed ${c.l}×</span>`);
-  if(sess.missed.has(id)&&sess.kind!=="exam")tags.push(`<span class="tag r">Try again</span>`);
+  if(!c)tags.push(`<span class="tag">Nueva</span>`);
+  if(c&&c.l>0&&sess.kind!=="exam")tags.push(`<span class="tag r">Fallada ${c.l}×</span>`);
+  if(sess.missed.has(id)&&sess.kind!=="exam")tags.push(`<span class="tag r">Inténtalo de nuevo</span>`);
   $("cardBox").innerHTML=`<div class="card"><div class="qmeta">${tags.join("")}</div><p class="qt">${esc(q.q)}</p><div class="opts">${order.map((oi,k)=>`<button class="opt" data-k="${k}"><span class="k">${"abc"[k]}</span><span>${esc(q.o[oi])}</span></button>`).join("")}</div><div class="fb" id="fb"></div></div>`;
   $("pfill").style.width=(sess.done/sess.total*100)+"%";
   $("pcount").textContent=`${sess.done}/${sess.total}`;
@@ -285,14 +285,14 @@ function answer(k){
   btns[order.indexOf(q.a)].classList.add("ok");
   if(ok){
     sess.queue.shift();sess.done++;save();
-    $("fb").innerHTML=`<p style="color:var(--ok)">Correct</p>`;
+    $("fb").innerHTML=`<p style="color:var(--ok)">¡Correcto!</p>`;
     setTimeout(()=>{if(sess&&sess.answered&&sess.cur.id===id)next()},650);
   }else{
     btns[k].classList.add("bad");
     sess.missed.add(id);sess.queue.shift();
     const pos=Math.min(sess.queue.length,3+(Math.random()*3|0));sess.queue.splice(pos,0,id);
     save();
-    $("fb").innerHTML=`<p style="color:var(--red)">Not quite. It's “${esc(q.o[q.a])}”</p><button class="btn main" id="goOn">Got it</button>`;
+    $("fb").innerHTML=`<p style="color:var(--red)">Casi. La respuesta es «${esc(q.o[q.a])}»</p><button class="btn main" id="goOn">Entendido</button>`;
     $("goOn").onclick=next;$("goOn").focus();
   }
 }
@@ -302,13 +302,13 @@ function finish(){
   if(s.kind==="exam"){
     const right=s.log.filter(x=>x.ok).length,pass=right>=15,wrong=s.log.filter(x=>!x.ok);
     $("dTitle").innerHTML=pass?`<span class="pass">Apto</span>`:`<span class="fail">No apto</span>`;
-    $("dScore").textContent=`${right} of 25 correct (you need 15). Your misses are now scheduled for review.`;
-    $("dList").innerHTML=wrong.map(x=>{const q=QI[x.id];return `<div class="miss"><span class="n">✕</span><span>${esc(q.q)}<br><span class="mute" style="font-size:14px">You said: ${esc(q.o[x.pick])}</span></span><span class="a">${esc(q.o[q.a])}</span></div>`}).join("");
+    $("dScore").textContent=`${right} de 25 correctas (necesitas 15). Tus fallos quedan programados para repasar.`;
+    $("dList").innerHTML=wrong.map(x=>{const q=QI[x.id];return `<div class="miss"><span class="n">✕</span><span>${esc(q.q)}<br><span class="mute" style="font-size:14px">Respondiste: ${esc(q.o[x.pick])}</span></span><span class="a">${esc(q.o[q.a])}</span></div>`}).join("");
     if(wrong.length){$("dRetry").classList.remove("hidden");$("dRetry").onclick=()=>start("miss",wrong.map(x=>x.id))}
   }else{
     const ids=Object.keys(s.first),first=ids.filter(i=>s.first[i]).length;
-    $("dTitle").textContent="Session complete";
-    $("dScore").textContent=`${ids.length} questions, ${first} right on the first try. ${s.missed.size?`You fixed ${s.missed.size} mistake${s.missed.size>1?"s":""}; ${s.missed.size>1?"they'll":"it'll"} be back tomorrow.`:"No mistakes!"}`;
+    $("dTitle").textContent="Sesión completada";
+    $("dScore").textContent=`${ids.length} preguntas, ${first} acertadas a la primera. ${s.missed.size?`Corregiste ${s.missed.size} ${s.missed.size>1?"errores; volverán":"error; volverá"} mañana.`:"¡Sin errores!"}`;
     $("dList").innerHTML=[...s.missed].map(id=>{const q=QI[id];return `<div class="miss"><span class="n">${card(id).l}×</span><span>${esc(q.q)}</span><span class="a">${esc(q.o[q.a])}</span></div>`}).join("");
   }
   sess=null;

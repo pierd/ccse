@@ -64,6 +64,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .miss .a{grid-column:2;font-size:14px;color:var(--ok)}
 .set{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:15px;padding:8px 0}
 .danger{color:var(--red);border-color:var(--red)}
+.mute a{color:inherit;text-decoration:underline;text-underline-offset:2px}.mute a:hover{color:var(--red)}
 </style>
 <main id="home">
   <section class="hero">
@@ -101,7 +102,7 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
     <div class="set"><span>Preguntas nuevas por sesión</span><span class="chips" id="newPer"></span></div>
     <div class="set"><label><input type="checkbox" id="shuf"> Mezclar el orden de las respuestas (el examen real no lo hace, pero así no memorizas posiciones)</label></div>
     <div class="set"><button class="chip danger" id="reset">Borrar todo el progreso</button><span id="resetQ" class="hidden">¿Seguro? <button class="chip danger" id="resetY">Sí, borrar</button> <button class="chip" id="resetN">Cancelar</button></span></div>
-    <p class="mute" style="font-size:13px">Preguntas y respuestas del <i>Manual de preparación de la prueba CCSE 2027</i> del Instituto Cervantes.</p>
+    <p class="mute" style="font-size:13px">Preguntas y respuestas del <a href="https://cervantes.org/sites/public/produccion/files/2026-12/Manual_CCSE_2027.pdf" target="_blank" rel="noopener"><i>Manual de preparación de la prueba CCSE 2027</i></a> del Instituto Cervantes (PDF).</p>
   </section>
 </main>
 
